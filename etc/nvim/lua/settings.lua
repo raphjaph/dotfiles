@@ -124,7 +124,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     local bufnr = args.buf
-    local opts = { buffer = bufnr, noremap = true, silent = true }
+    local opts = { buf = bufnr, noremap = true, silent = true }
 
     vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, opts)
     vim.keymap.set('n', 'gd', vim.lsp.buf.definition, opts)
@@ -156,16 +156,17 @@ local servers = {
 
 -- Configure LSP servers using vim.lsp.config (Neovim 0.11+)
 for _, server in ipairs(servers) do
-  vim.lsp.config[server] = {
-    capabilities = capabilities,
-    settings = {
-      [server] = {
+  local server_config = { capabilities = capabilities }
+  if server == 'rust_analyzer' then
+    server_config.settings = {
+      ['rust-analyzer'] = {
         diagnostics = {
           disabled = { 'inactive-code' },
         },
       },
-    },
-  }
+    }
+  end
+  vim.lsp.config[server] = server_config
 end
 
 -- Enable all configured servers
@@ -261,7 +262,7 @@ require('barbar').setup({
   icons = {
     buffer_index = true,
     filetype = { enabled = false },
-    buttons = 'x',
+    button = 'x',
     diagnostics = { enabled = true },
   },
   insert_at_end = true,
@@ -339,7 +340,7 @@ vim.g.netrw_winsize = 20
 map('n', '<F3>', '<CMD>Lexplore<CR>')
 
 require('nvim_comment').setup()
-vim.keymap.set('n', '<C-c>', '<CMD>CommentToggle<CR>', opts)
+vim.keymap.set('n', '<C-c>', '<CMD>CommentToggle<CR>', { silent = true })
 
 -- vim.g.UltiSnipsExpandTrigger = '<tab>'
 -- vim.g.UltiSnipsJumpBackwardTrigger = '<c-z>'

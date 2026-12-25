@@ -46,7 +46,6 @@ alias tma='tmux attach-session'
 alias tml='tmux list-sessions'
 alias tmn='tmux new -s'
 alias tree='erd -H'
-alias unixt="date '+%s'"
 alias unixt='\date +%s'
 alias update='home-manager switch && source $HOME/.zshrc'
 alias utc='\date -u +%H:%M:%S'

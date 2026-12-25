@@ -60,7 +60,7 @@ vim.api.nvim_create_autocmd("User", {
   callback = require("lualine").refresh,
 })
 
-vim.api.nvim_exec(
+vim.api.nvim_exec2(
   [[
 """"""""""""""""""""""""""""""""""""""""""""""
 "             Functions                      "
@@ -121,7 +121,7 @@ nnoremap <leader>qc :call setqflist([])<cr>|           " clear quickfix list
 
 set errorformat=%f:%l:%c:%m
 ]],
-  false
+  {}
 )
 
 -- opt('o', 'nofoldenable', true)

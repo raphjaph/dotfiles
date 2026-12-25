@@ -28,14 +28,9 @@ augroup({
       'setlocal shiftwidth=2 softtabstop=2 expandtab',
     },
     {
-      'GUIEnter',
-      '*',
-      'set visualbell t_vb=',
-    },
-    {
       'TextYankPost',
       '*',
-      'silent! lua vim.highlight.on_yank(higroup="IncSearch", timeout=1000)',
+      'lua vim.hl.hl_op({ higroup = "IncSearch", timeout = 1000 })',
     },
   },
 })

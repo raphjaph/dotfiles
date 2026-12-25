@@ -16,7 +16,7 @@ end
 -- toggle completion stuff
 vim.g.cmp_toggle_flag = false -- initialize
 local normal_buftype = function()
-  return vim.api.nvim_buf_get_option(0, 'buftype') ~= 'prompt'
+  return vim.bo.buftype ~= 'prompt'
 end
 
 function toggle_completion()
