@@ -60,52 +60,41 @@ telescope.setup({
 -- Treesitter
 -- ==============================================================================
 
-require('nvim-treesitter.configs').setup({
-  ensure_installed = {
-    'bash',
-    'c',
-    'cpp',
-    'css',
-    'glsl',
-    'go',
-    'html',
-    'java',
-    'javascript',
-    'json',
-    'latex',
-    'lua',
-    'nix',
-    'python',
-    'rust',
-    'toml',
-    'tsx',
-    'typescript',
-    'svelte',
-  },
+local ts_langs = {
+  'bash',
+  'c',
+  'cpp',
+  'css',
+  'glsl',
+  'go',
+  'html',
+  'java',
+  'javascript',
+  'json',
+  'just',
+  'latex',
+  'lua',
+  'nix',
+  'python',
+  'rust',
+  'svelte',
+  'toml',
+  'tsx',
+  'typescript',
+}
 
-  highlight = {
-    enable = true,
-  },
+local ts = require('nvim-treesitter')
+if ts.install then
+  ts.install(ts_langs)
+end
 
-  indent = {
-    enable = true,
-  },
-
-  incremental_selection = {
-    enable = true,
-    keymaps = {
-      init_selection = '<cr>',
-      node_incremental = '<cr>',
-      scope_incremental = '<tab>',
-      node_decremental = '<bs>',
-    },
-  },
-
-  additional_vim_regex_highlighting = false,
+vim.api.nvim_create_autocmd('FileType', {
+  callback = function(args)
+    if pcall(vim.treesitter.start, args.buf) then
+      vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end
+  end,
 })
-
--- Setup  treesitter for just
-require('tree-sitter-just').setup({})
 
 
 -- ==============================================================================

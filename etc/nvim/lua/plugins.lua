@@ -46,7 +46,12 @@ require('lazy').setup({
   'nvim-telescope/telescope-file-browser.nvim',
 
   -- Treesitter
-  'nvim-treesitter/nvim-treesitter',
+  {
+    'nvim-treesitter/nvim-treesitter',
+    branch = 'main',
+    lazy = false,
+    build = ':TSUpdate',
+  },
 
   -- Vim Tmux splits
   'christoomey/vim-tmux-navigator',
@@ -67,7 +72,6 @@ require('lazy').setup({
 
   -- Just things
   'NoahTheDuke/vim-just',
-  'IndianBoy42/tree-sitter-just',
 
   -- Markdown rendering and syntax highlighting
   {
